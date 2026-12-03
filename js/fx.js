@@ -26,11 +26,9 @@
   }
 
   /* start the entrance once the silent intro is gone (or was never shown) */
-  var intro = $('#intro'), went = false;
+  var went = false;
   function go() { if (went) return; went = true; root.classList.add('go'); }
-  if (!intro || intro.hidden) go();
-  else new MutationObserver(function () { if (intro.hidden || intro.classList.contains('out')) go(); }).observe(intro, { attributes: true });
-  setTimeout(function () { if (intro && intro.hidden) go(); }, 1500);
+  if (root.classList.contains('gate')) document.addEventListener('shadows:intro-done', go, { once: true }); else go();
 
   if (!desk) return;
 
@@ -38,27 +36,4 @@
   var hero = $('#top'), sy = 0, tick = false;
   function apply() { tick = false; hero.style.setProperty('--sy', Math.min(sy, 1000)); }
   window.addEventListener('scroll', function () { sy = window.scrollY; if (!tick && sy < 1100) { tick = true; requestAnimationFrame(apply); } }, { passive: true });
-  hero.addEventListener('pointermove', function (e) {
-    hero.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
-    hero.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
-  });
-
-  /* ember cursor: a small red dot with a soft glow. The normal cursor stays. */
-  var dot = document.createElement('div'), glow = document.createElement('div');
-  dot.className = 'cur'; glow.className = 'cur-glow'; dot.setAttribute('aria-hidden', 'true'); glow.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(glow); document.body.appendChild(dot);
-  var tx = -100, ty = -100, gx = -100, gy = -100;
-  window.addEventListener('pointermove', function (e) {
-    tx = e.clientX; ty = e.clientY; dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
-    root.classList.add('cur-on');
-  }, { passive: true });
-  document.addEventListener('pointerleave', function () { root.classList.remove('cur-on'); });
-  document.addEventListener('pointerover', function (e) {
-    root.classList.toggle('cur-hot', !!e.target.closest('a,button,summary,input,textarea,.tile'));
-  });
-  (function loop() {
-    gx += (tx - gx) * .14; gy += (ty - gy) * .14;
-    glow.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px)';
-    requestAnimationFrame(loop);
-  })();
 })();

@@ -6,6 +6,7 @@ Plain HTML, CSS and JS. No build step. Open `index.html` in a browser, or push t
 - `index.html`  all content (English). Arabic text is in `js/i18n.js`.
 - `css/style.css`  styles (colors are CSS variables at the top).
 - `js/main.js`  language toggle, owl intro, embers, nav highlight, FAQ-free scroll reveals, contact form.
+- `js/flow.js`  gate-to-scroll owl flow (three.js). First visit shows the owl gate; add ?gate=1 to the address to see it again. Rollback: branch/tag `rollback-pre-flow`.
 - FAQ and manifesto wording is in `index.html` (English) and `js/i18n.js` (Arabic). It is team-review wording.
 - `assets/`  owl, wordmark, textures from the original site.
 

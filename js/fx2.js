@@ -131,21 +131,4 @@
   if (langBtn) langBtn.addEventListener('click', function () { setTimeout(function () { navLinks.forEach(function (a, i) { $('span', railA[i]).textContent = a.textContent; }); }, 0); });
   var sm = document.createElement('a'); sm.className = 'side-mail'; sm.href = 'mailto:shvdows.co@gmail.com'; sm.textContent = 'shvdows.co@gmail.com'; document.body.appendChild(sm);
 
-  /* ===== 5. Spotlight on cards and tiles (light in the dark) ===== */
-  $$('.tile,.card').forEach(function (el) {
-    var l = document.createElement('i'); l.className = 'lit'; l.setAttribute('aria-hidden', 'true'); el.appendChild(l);
-    el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--px', (e.clientX - r.left) + 'px'); el.style.setProperty('--py', (e.clientY - r.top) + 'px'); });
-  });
-
-  /* ===== 6. Magnetic buttons (aadarshrai, weflash) ===== */
-  var mags = $$('.btn--red,.disc'), magT = 0;
-  window.addEventListener('pointermove', function (e) {
-    if (magT) return; magT = requestAnimationFrame(function () {
-      magT = 0;
-      mags.forEach(function (el) {
-        var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy), R = Math.max(r.width, r.height) * .9 + 40;
-        el.style.translate = d < R ? (dx * .28).toFixed(1) + 'px ' + (dy * .28).toFixed(1) + 'px' : '';
-      });
-    });
-  }, { passive: true });
 })();

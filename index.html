@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Cairo:wght@300;400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 
 <script type="application/ld+json">
 {
@@ -67,26 +67,17 @@
   }]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var c=document.createElement('canvas');if(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl'))&&!(navigator.connection&&navigator.connection.saveData)){d.classList.add('has-flow');var seen=null;try{seen=localStorage.getItem('shadows-gate')}catch(e){}if(/[?&]gate=1/.test(location.search)||(!seen&&!location.hash)){d.classList.add('gate','lock')}}}catch(e){}})();</script>
 </head>
 <body>
 
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<!-- ===== Owl intro (first visit only, silent, skippable) ===== -->
-<div class="intro" id="intro" role="dialog" aria-label="Welcome" hidden>
-  <div class="intro__glow"></div>
-  <img class="intro__owl" src="assets/owl-head.webp" alt="" width="550" height="370">
-  <p class="intro__line" id="introLine" aria-live="polite"></p>
-  <p class="intro__hint" id="introHint" aria-hidden="true"></p>
-  <div class="intro__choices" id="introChoices">
-    <a class="btn btn--red" href="#work" data-i18n="intro.work">See our work</a>
-    <a class="btn" href="#studio" data-i18n="intro.about">Who we are</a>
-    <a class="btn" href="#contact" data-i18n="intro.contact">Talk to us</a>
-    <a class="btn" href="#top" id="introExplore" data-i18n="intro.explore">Let me explore</a>
-  </div>
-  <button class="intro__skip" id="introSkip" type="button" data-i18n="intro.skip">Skip</button>
-</div>
+<!-- ===== Gate: black screen, only the owl. Tap, click or Enter opens the site (first visit only; add ?gate=1 to the address to see it again) ===== -->
+<div id="gate" aria-hidden="true"></div>
+<button id="gateBtn" type="button" aria-label="Enter Shadows | ادخل"></button>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div id="cap" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top" aria-label="Shadows">
@@ -310,13 +301,13 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1111.5 20a8.4 8.4 0 01-4-1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>
 </a>
 
-<script src="js/i18n.js?v=6"></script>
-<script src="js/main.js?v=6"></script>
-<script src="js/fx.js?v=6"></script>
-<script src="js/fx2.js?v=6"></script>
-<script src="js/stage.js?v=6"></script>
-<script src="js/lenis.min.js?v=6"></script>
-<script src="js/power.js?v=6"></script>
-<script src="js/fluid.js?v=6"></script>
+<script src="js/i18n.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
+<script src="js/fx.js?v=7"></script>
+<script src="js/fx2.js?v=7"></script>
+<script src="js/lenis.min.js?v=7"></script>
+<script src="js/power.js?v=7"></script>
+<script src="js/three.min.js?v=7"></script>
+<script src="js/flow.js?v=7"></script>
 </body>
 </html>

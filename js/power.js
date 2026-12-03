@@ -71,7 +71,6 @@
         var scale = small || coarse ? .3 : .5, mx = .5, my = .5, tx = .5, ty = .5, ok = true, lastDraw = 0, vis = true;
         var size = function () { cv.width = Math.max(2, Math.round(innerWidth * scale)); cv.height = Math.max(2, Math.round(innerHeight * scale)); gl.viewport(0, 0, cv.width, cv.height); };
         size(); addEventListener('resize', size);
-        addEventListener('pointermove', function (e) { tx = e.clientX / innerWidth; ty = 1 - e.clientY / innerHeight; }, { passive: true });
         document.addEventListener('visibilitychange', function () { vis = !document.hidden; });
         cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ok = false; cv.remove(); html.classList.remove('has-smoke'); });
         var slow = 0;
