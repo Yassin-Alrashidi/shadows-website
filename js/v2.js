@@ -1,5 +1,7 @@
-/* Shadows — direction v2 behaviour. No audio, no gate, no intro, no scroll-follow owl.
-   Only four jobs: language, mobile menu, one reveal, the contact form. */
+/* Shadows — direction v2 behaviour. No audio, no gate, no intro, no scroll owl.
+   Jobs: language, mobile menu, word-by-word headings, case plates that open once,
+   work videos that play only while on screen, the contact form.
+   No scroll listeners and no per-frame work: everything is a CSS transition. */
 (function () {
   'use strict';
 
@@ -17,6 +19,58 @@
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = 'en';
+  if (reduce) root.classList.add('motion-off');
+
+  /* ---------- word by word ---------- */
+  function splitWords(el) {
+    el.classList.remove('in');
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.textContent = p; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && !n.classList.contains('dot')) walk(n);
+      });
+    })(el);
+    $$('.w', el).forEach(function (w, i) { w.style.transitionDelay = (i * 65) + 'ms'; });
+  }
+  function splitAll() { $$('[data-words]').forEach(splitWords); }
+
+  /* ---------- one reveal system: headings by word, blocks by fade, cases by opening ---------- */
+  var words = [], blocks = [], cases = [];
+  function collect() {
+    words = $$('[data-words]');
+    blocks = $$('.reveal');
+    cases = $$('.case');
+  }
+  function show(el) { el.classList.add('in'); }
+
+  function start() {
+    if (reduce || !('IntersectionObserver' in window)) {
+      words.concat(blocks).concat(cases).forEach(show);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        show(en.target);
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    words.concat(blocks).concat(cases).forEach(function (n) { io.observe(n); });
+  }
+  function revealInView() {
+    var h = window.innerHeight;
+    words.concat(blocks).concat(cases).forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (r.top < h * 0.9 && r.bottom > 0) show(n);
+    });
+  }
 
   /* ---------- language ---------- */
   var nodes = $$('[data-i18n]');
@@ -52,6 +106,7 @@
     }
     ogTitle.content = twTitle.content = document.title;
     var wa = $('.wa'); if (wa) wa.setAttribute('aria-label', ar ? 'تواصل معانا على واتساب' : 'Chat with us on WhatsApp');
+    splitAll();
     if (remember) { try { localStorage.setItem('shadows-lang', l); } catch (e) {} }
   }
 
@@ -59,8 +114,16 @@
   try { saved = localStorage.getItem('shadows-lang'); } catch (e) {}
   var q = /[?&]lang=(ar|en)/.exec(location.search);
   var pref = q ? q[1] : saved || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+
+  collect();
   setLang(pref, false);
-  $('#langToggle').addEventListener('click', function () { setLang(lang === 'ar' ? 'en' : 'ar', true); });
+  start();
+  revealInView();
+
+  $('#langToggle').addEventListener('click', function () {
+    setLang(lang === 'ar' ? 'en' : 'ar', true);
+    revealInView();
+  });
 
   var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 
@@ -74,25 +137,14 @@
   nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
-  /* ---------- the only motion: one fade as sections arrive ---------- */
-  var rev = $$('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    root.classList.add('reveal-off');
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    rev.forEach(function (n) { io.observe(n); });
-  }
-
-  /* ---------- work videos: load and play only when on screen, muted, no audio track ----------
-     Drop a file and give the <video> a data-src: <video data-src="assets/work/c1.mp4" poster="assets/work/c1.jpg"> */
+  /* ---------- work videos: load and play only while on screen, muted ----------
+     Add a file and give the <video> a data-src: <video data-src="assets/work/c1.mp4" poster="assets/work/c1.jpg"> */
   var vids = $$('.case__media video');
-  function stopAll(except) {
-    vids.forEach(function (v) { if (v !== except && !v.paused) { try { v.pause(); } catch (e) {} } });
-  }
+  $$('.case').forEach(function (c) {
+    var v = c.querySelector('video');
+    if (v && v.getAttribute('data-src')) c.classList.add('has-src');
+  });
+  function stopAll(except) { vids.forEach(function (v) { if (v !== except && !v.paused) { try { v.pause(); } catch (e) {} } }); }
   if ('IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -104,13 +156,13 @@
           var p = v.play(); if (p && p.catch) p.catch(function () {});
         } else if (!v.paused) { try { v.pause(); } catch (e) {} }
       });
-    }, { threshold: 0.45 });
+    }, { threshold: 0.4 });
     vids.forEach(function (v) { vio.observe(v); });
   }
   vids.forEach(function (v) {
     v.addEventListener('click', function () {
-      if (!v.getAttribute('data-src')) return;
-      if (!v.src) v.src = v.getAttribute('data-src');
+      var src = v.getAttribute('data-src'); if (!src) return;
+      if (!v.src) v.src = src;
       if (v.paused) { stopAll(v); v.play().catch(function () {}); } else v.pause();
     });
   });
@@ -135,10 +187,8 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body)
-      }).then(function (r) {
-        if (!r.ok) throw new Error('bad');
-        form.reset(); say('f.ok');
-      }).catch(function () { say('f.err'); })
+      }).then(function (r) { if (!r.ok) throw new Error('bad'); form.reset(); say('f.ok'); })
+        .catch(function () { say('f.err'); })
         .then(function () { send.disabled = false; });
     });
   }

@@ -38,8 +38,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Cairo:wght@300;400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="css/v2.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Cairo:wght@300;400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/v2.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -83,87 +83,101 @@
 
 <main id="top">
 
-  <!-- ============ HERO: type and proof, no gate, no intro ============ -->
+  <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Digital marketing and creative studio</p>
-      <h1 class="reveal"><span data-i18n="hero.title">We Move in Silence</span><i class="dot" aria-hidden="true">.</i></h1>
-      <p class="hero__sub reveal" data-i18n="hero.sub">Photography, video and campaigns that make your brand impossible to forget.</p>
-      <div class="hero__acts reveal">
-        <a class="btn btn--red" href="#contact" data-i18n="nav.cta">Start a project</a>
-        <a class="btn btn--ghost" href="#work" data-i18n="intro.work">See the work</a>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Digital marketing and creative studio</p>
+      <h1 class="hero__h" data-words dir="ltr"><span data-i18n="hero.title">We Move in Silence</span><i class="dot" aria-hidden="true">.</i></h1>
+      <div class="hero__low">
+        <p class="hero__sub" data-i18n="hero.sub">Photography, video and campaigns that make your brand impossible to forget.</p>
+        <div class="hero__acts">
+          <a class="btn btn--red" href="#contact" data-i18n="nav.cta">Start a project</a>
+          <a class="btn btn--ghost" href="#work" data-i18n="intro.work">See the work</a>
+        </div>
       </div>
-      <div class="hero__foot reveal">
+      <div class="hero__foot">
         <span class="avail"><i aria-hidden="true"></i><span data-i18n="avail">Open for new projects</span></span>
         <span class="hero__loc">Cairo · MENA · Remote</span>
       </div>
     </div>
   </section>
 
-  <!-- ============ WORK: the hero of the page ============ -->
+  <!-- ============ WORK: full-bleed, the numbers lead ============ -->
   <section class="work" id="work">
     <div class="wrap">
-      <div class="head reveal">
+      <div class="head">
         <p class="eyebrow" data-i18n="work.eyebrow">Selected work</p>
-        <h2 data-i18n="work.title">Our work speaks. Quietly.</h2>
+        <h2 data-words data-i18n="work.title">Our work speaks. Quietly.</h2>
       </div>
+    </div>
 
-      <article class="case reveal">
-        <div class="case__media">
-          <video muted playsinline loop preload="none" poster="assets/work/c1.jpg" aria-label="Case 01"></video>
-          <span class="case__no" aria-hidden="true">01</span>
-        </div>
-        <div class="case__body">
+    <article class="case">
+      <div class="case__media">
+        <video muted playsinline loop preload="none" poster="assets/work/c1.jpg" aria-label="Case 01"></video>
+        <span class="case__no" aria-hidden="true">01</span>
+        <span class="case__slot">Video slot · 9:16</span>
+        <div class="case__over">
           <p class="case__client" data-i18n="v2.c1.client">Client name</p>
           <p class="case__svc" data-i18n="v2.c1.svc">Service delivered</p>
-          <p class="case__line" data-i18n="v2.c1.line">One line on what we made and why it worked.</p>
           <div class="case__metric"><b data-i18n="v2.c1.m">—</b><span data-i18n="v2.c1.ml">result</span></div>
+          <p class="case__line" data-i18n="v2.c1.line">One line on what we made and why it worked.</p>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="case case--flip reveal">
-        <div class="case__media">
-          <video muted playsinline loop preload="none" poster="assets/work/c2.jpg" aria-label="Case 02"></video>
-          <span class="case__no" aria-hidden="true">02</span>
-        </div>
-        <div class="case__body">
+    <article class="case">
+      <div class="case__media">
+        <video muted playsinline loop preload="none" poster="assets/work/c2.jpg" aria-label="Case 02"></video>
+        <span class="case__no" aria-hidden="true">02</span>
+        <span class="case__slot">Video slot · 9:16</span>
+        <div class="case__over">
           <p class="case__client" data-i18n="v2.c2.client">Client name</p>
           <p class="case__svc" data-i18n="v2.c2.svc">Service delivered</p>
-          <p class="case__line" data-i18n="v2.c2.line">One line on what we made and why it worked.</p>
           <div class="case__metric"><b data-i18n="v2.c2.m">—</b><span data-i18n="v2.c2.ml">result</span></div>
+          <p class="case__line" data-i18n="v2.c2.line">One line on what we made and why it worked.</p>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="case reveal">
-        <div class="case__media">
-          <video muted playsinline loop preload="none" poster="assets/work/c3.jpg" aria-label="Case 03"></video>
-          <span class="case__no" aria-hidden="true">03</span>
-        </div>
-        <div class="case__body">
+    <article class="case">
+      <div class="case__media">
+        <video muted playsinline loop preload="none" poster="assets/work/c3.jpg" aria-label="Case 03"></video>
+        <span class="case__no" aria-hidden="true">03</span>
+        <span class="case__slot">Video slot · 9:16</span>
+        <div class="case__over">
           <p class="case__client" data-i18n="v2.c3.client">Client name</p>
           <p class="case__svc" data-i18n="v2.c3.svc">Service delivered</p>
-          <p class="case__line" data-i18n="v2.c3.line">One line on what we made and why it worked.</p>
           <div class="case__metric"><b data-i18n="v2.c3.m">—</b><span data-i18n="v2.c3.ml">result</span></div>
+          <p class="case__line" data-i18n="v2.c3.line">One line on what we made and why it worked.</p>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <p class="work__note reveal" data-i18n="v2.work.note">Client name, service and one real number for each case. Nothing here is invented.</p>
+    <div class="wrap"><p class="work__note" data-i18n="v2.work.note">Each case carries a client name, the service and one real number. Nothing here is invented.</p></div>
+  </section>
+
+  <!-- ============ STATEMENT: full red band ============ -->
+  <section class="say" aria-label="Manifesto">
+    <div class="wrap">
+      <p class="say__l" data-words data-i18n="mf.1">The world is full of noise.</p>
+      <p class="say__l" data-words data-i18n="mf.2">We chose silence.</p>
+      <p class="say__l say__l--b" data-words data-i18n="mf.3">Our work speaks for us.</p>
     </div>
   </section>
 
   <!-- ============ SERVICES ============ -->
   <section class="services" id="services">
     <div class="wrap">
-      <div class="head reveal">
+      <div class="head">
         <p class="eyebrow" data-i18n="services.eyebrow">What we do</p>
-        <h2 data-i18n="services.title">Built to be noticed. Without the noise.</h2>
+        <h2 data-words data-i18n="services.title">Built to be noticed. Without the noise.</h2>
       </div>
       <ul class="svc">
-        <li class="reveal"><span class="svc__n">01</span><h3 data-i18n="s1.t">Photography</h3><p data-i18n="s1.d">Product, place and brand photography with cinematic light and colour. Every frame has a reason.</p><span class="svc__tags" data-i18n="s1.g">Products · Places · Brand</span></li>
-        <li class="reveal"><span class="svc__n">02</span><h3 data-i18n="s2.t">Video production</h3><p data-i18n="s2.d">Ads, reels and brand films. Idea, script, shoot and edit in one team, delivered ready for every platform.</p><span class="svc__tags" data-i18n="s2.g">Ads · Reels · Brand films</span></li>
-        <li class="reveal"><span class="svc__n">03</span><h3 data-i18n="s3.t">Ad campaigns</h3><p data-i18n="s3.d">One clear message, turned into a campaign and put in front of your audience. We plan, launch and watch the numbers.</p><span class="svc__tags" data-i18n="s3.g">Strategy · Paid ads · Reporting</span></li>
-        <li class="reveal"><span class="svc__n">04</span><h3 data-i18n="s4.t">Brand identity</h3><p data-i18n="s4.d">Logo, colour, type and tone of voice, packed into a guide your whole team can use.</p><span class="svc__tags" data-i18n="s4.g">Logo · Guidelines · Voice</span></li>
-        <li class="reveal"><span class="svc__n">05</span><h3 data-i18n="s5.t">Social media</h3><p data-i18n="s5.d">A content plan, a steady look and a managed page. You stay present without the daily effort.</p><span class="svc__tags" data-i18n="s5.g">Planning · Content · Management</span></li>
+        <li class="reveal"><span class="svc__n">01</span><div><h3 data-i18n="s1.t">Photography</h3><p data-i18n="s1.d">Product, place and brand photography with cinematic light and colour. Every frame has a reason.</p><span class="svc__tags" data-i18n="s1.g">Products · Places · Brand</span></div></li>
+        <li class="reveal"><span class="svc__n">02</span><div><h3 data-i18n="s2.t">Video production</h3><p data-i18n="s2.d">Ads, reels and brand films. Idea, script, shoot and edit in one team, delivered ready for every platform.</p><span class="svc__tags" data-i18n="s2.g">Ads · Reels · Brand films</span></div></li>
+        <li class="reveal"><span class="svc__n">03</span><div><h3 data-i18n="s3.t">Ad campaigns</h3><p data-i18n="s3.d">One clear message, turned into a campaign and put in front of your audience. We plan, launch and watch the numbers.</p><span class="svc__tags" data-i18n="s3.g">Strategy · Paid ads · Reporting</span></div></li>
+        <li class="reveal"><span class="svc__n">04</span><div><h3 data-i18n="s4.t">Brand identity</h3><p data-i18n="s4.d">Logo, colour, type and tone of voice, packed into a guide your whole team can use.</p><span class="svc__tags" data-i18n="s4.g">Logo · Guidelines · Voice</span></div></li>
+        <li class="reveal"><span class="svc__n">05</span><div><h3 data-i18n="s5.t">Social media</h3><p data-i18n="s5.d">A content plan, a steady look and a managed page. You stay present without the daily effort.</p><span class="svc__tags" data-i18n="s5.g">Planning · Content · Management</span></div></li>
       </ul>
     </div>
   </section>
@@ -171,9 +185,9 @@
   <!-- ============ PROCESS ============ -->
   <section class="process" id="process">
     <div class="wrap">
-      <div class="head reveal">
+      <div class="head">
         <p class="eyebrow" data-i18n="process.eyebrow">How we work</p>
-        <h2 data-i18n="process.title">Four steps. No noise.</h2>
+        <h2 data-words data-i18n="process.title">Four steps. No noise.</h2>
       </div>
       <ol class="steps">
         <li class="reveal"><span>01</span><h3 data-i18n="p1.t">Listen</h3><p data-i18n="p1.d">A short call or chat to learn your brand, your audience and your goal.</p></li>
@@ -189,7 +203,7 @@
     <div class="wrap studio__in">
       <div class="reveal">
         <p class="eyebrow" data-i18n="studio.eyebrow">The studio</p>
-        <h2 data-i18n="studio.title">Make an impact. Stay unmistakable.</h2>
+        <h2 data-words data-i18n="studio.title">Make an impact. Stay unmistakable.</h2>
       </div>
       <div class="studio__txt reveal">
         <p class="lead" data-i18n="studio.p">Shadows is a digital marketing and creative studio. We believe the strongest brands do not shout. They are confident, consistent and impossible to confuse with anyone else.</p>
@@ -207,7 +221,7 @@
     <div class="wrap faq__in">
       <div class="reveal">
         <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
-        <h2 data-i18n="faq.title">Questions we hear often</h2>
+        <h2 data-words data-i18n="faq.title">Questions we hear often</h2>
       </div>
       <div class="faq__list reveal">
         <details><summary data-i18n="q1.q">How do we start?</summary><p data-i18n="q1.a">Message us on WhatsApp, by email, or through the form below, and tell us a little about your brand and what you need.</p></details>
@@ -225,7 +239,7 @@
     <div class="wrap contact__in">
       <div class="reveal">
         <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-        <h2 data-i18n="contact.title">Ready to make an impact?</h2>
+        <h2 data-words data-i18n="contact.title">Ready to make an impact?</h2>
         <p class="lead" data-i18n="contact.p">Tell us about your project. We reply within one working day.</p>
         <ul class="channels">
           <li><a class="channel" href="https://wa.me/201277792810" target="_blank" rel="noopener"><span>WhatsApp</span><b dir="ltr">+20 127 779 2810</b></a></li>
@@ -262,7 +276,7 @@
 </a>
 
 <script src="js/i18n.js?v=8"></script>
-<script src="js/i18n-v2.js?v=1"></script>
-<script src="js/v2.js?v=1"></script>
+<script src="js/i18n-v2.js?v=2"></script>
+<script src="js/v2.js?v=2"></script>
 </body>
 </html>
