@@ -59,8 +59,25 @@ html[lang="ar"] .eyebrow{letter-spacing:0}
 .btn--sm{padding:11px 20px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* ---------- hero ---------- */
-.hero{min-height:calc(100svh - 62px);display:flex;align-items:center;padding:clamp(24px,6vh,72px) 0 clamp(24px,5vh,48px)}
-.hero__h{font-size:clamp(54px,13.4vw,224px);line-height:.85;letter-spacing:-.05em;max-width:14ch;margin:0 0 clamp(22px,4vh,44px)}
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 62px);display:flex;align-items:center;padding:clamp(24px,6vh,72px) 0 clamp(24px,5vh,48px)}
+.hero__plate{position:absolute;inset:0;z-index:0;background:#0A0A0D;overflow:hidden}
+.hero__plate::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(80% 70% at 70% 30%,rgba(225,24,39,.22),rgba(225,24,39,0) 72%)}
+.hero__plate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;filter:saturate(.85) contrast(1.05)}
+.hero__slot{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  font:800 11px var(--ff);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.hero.has-src .hero__slot{display:none}
+/* scrim: keeps the type readable over any clip, and reads as light falling from the left */
+.hero__plate::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(100deg,rgba(8,8,10,.975) 0%,rgba(8,8,10,.94) 32%,rgba(8,8,10,.86) 58%,rgba(8,8,10,.7) 82%,rgba(8,8,10,.6) 100%),
+    linear-gradient(180deg,rgba(8,8,10,.78) 0%,rgba(8,8,10,.2) 34%,rgba(8,8,10,.92) 100%)}
+html[dir="rtl"] .hero__plate::after{
+  background:
+    linear-gradient(260deg,rgba(8,8,10,.975) 0%,rgba(8,8,10,.94) 32%,rgba(8,8,10,.86) 58%,rgba(8,8,10,.7) 82%,rgba(8,8,10,.6) 100%),
+    linear-gradient(180deg,rgba(8,8,10,.78) 0%,rgba(8,8,10,.2) 34%,rgba(8,8,10,.92) 100%)}
+.hero .wrap{position:relative;z-index:3}
+.hero__h{font-size:clamp(54px,13.4vw,224px);line-height:.85;letter-spacing:-.05em;max-width:14ch;margin:0 0 clamp(22px,4vh,44px);text-shadow:0 2px 40px rgba(0,0,0,.45)}
 .hero__h .dot{color:var(--red)}
 html[lang="ar"] .hero__h{line-height:1.04;letter-spacing:-.02em;font-size:clamp(46px,12vw,190px)}
 .hero__low{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;max-width:1080px}
@@ -114,7 +131,7 @@ html[lang="ar"] .case__metric span{letter-spacing:0}
 .say{background:var(--red);color:#08080A;padding-block:clamp(56px,10vw,140px)}
 .say__l{font:900 clamp(30px,6.4vw,92px)/1.02 var(--ff);letter-spacing:-.04em;max-width:24ch}
 html[lang="ar"] .say__l{letter-spacing:0;line-height:1.16}
-.say__l--b{margin-top:.35em;color:#08080A;opacity:.55}
+.say__l--b{margin-top:.35em;color:#fff}
 
 /* ---------- services ---------- */
 .svc li{display:grid;grid-template-columns:clamp(54px,7vw,120px) minmax(0,1fr);gap:clamp(10px,2.4vw,34px);

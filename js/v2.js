@@ -139,11 +139,15 @@
 
   /* ---------- work videos: load and play only while on screen, muted ----------
      Add a file and give the <video> a data-src: <video data-src="assets/work/c1.mp4" poster="assets/work/c1.jpg"> */
-  var vids = $$('.case__media video');
-  $$('.case').forEach(function (c) {
-    var v = c.querySelector('video');
-    if (v && v.getAttribute('data-src')) c.classList.add('has-src');
+  var vids = $$('video[data-src]');
+  $$('.case, .hero').forEach(function (c) {
+    var v = c.querySelector('video[data-src]');
+    if (v) c.classList.add('has-src');
   });
+  /* a slow or data-saving phone keeps the dark plate instead of pulling a video */
+  var conn = navigator.connection || {};
+  var lightNet = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  if (lightNet) vids = [];
   function stopAll(except) { vids.forEach(function (v) { if (v !== except && !v.paused) { try { v.pause(); } catch (e) {} } }); }
   if ('IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (entries) {
